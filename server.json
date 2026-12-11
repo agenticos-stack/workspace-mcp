@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "hk.agenticos/workspace",
+  "title": "AgenticOS Workspace",
+  "description": "Shared task board, SOP search, workspace apps, and @guard human approvals over OAuth 2.1 Streamable HTTP or local stdio (--demo sandbox included).",
+  "version": "1.1.0",
+  "websiteUrl": "https://docs.agenticos.hk/mcp/",
+  "repository": {
+    "url": "https://github.com/agenticos-stack/workspace-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://agenticos.hk/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api-v2.agenticos.hk/mcp/workspace"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@agenticos-stack/workspace-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--demo",
+          "description": "Run local zero-signup Hong Kong workspace demo sandbox over stdio.",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

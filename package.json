@@ -1,0 +1,87 @@
+{
+  "name": "@agenticos-stack/workspace-mcp",
+  "version": "1.0.0",
+  "description": "Official Model Context Protocol (MCP) server, OAuth 2.1 PKCE bridge, and zero-signup --demo sandbox for AgenticOS Workspace",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://docs.agenticos.hk/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agenticos-stack/workspace-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/agenticos-stack/workspace-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "agenticos",
+    "oauth2",
+    "pkce",
+    "streamable-http",
+    "stdio",
+    "human-in-the-loop"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "agenticos-workspace-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./contracts": {
+      "types": "./dist/contracts.d.ts",
+      "default": "./dist/contracts.js"
+    },
+    "./policy": {
+      "types": "./dist/policy.d.ts",
+      "default": "./dist/policy.js"
+    },
+    "./skills": {
+      "types": "./dist/skills.d.ts",
+      "default": "./dist/skills.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./demo": {
+      "types": "./dist/demo.d.ts",
+      "default": "./dist/demo.js"
+    },
+    "./oauth": {
+      "types": "./dist/oauth.d.ts",
+      "default": "./dist/oauth.js"
+    },
+    "./stdio": {
+      "types": "./dist/stdio.d.ts",
+      "default": "./dist/stdio.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --maxWorkers=1 --no-file-parallelism",
+    "verify:readme": "node scripts/verify-readme-tools.mjs",
+    "prepublishOnly": "npm run build && npm test && npm run verify:readme"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.0"
+  }
+}
