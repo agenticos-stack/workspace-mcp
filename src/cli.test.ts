@@ -1,7 +1,12 @@
-import { spawn } from "node:child_process";
-import { resolve } from "node:path";
+import { execFile, spawn } from "node:child_process";
+import { mkdtempSync, rmSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
 import { cliHelpText, DEFAULT_REMOTE_MCP_URL, parseCliArgs } from "./cli.js";
+
+const execFileAsync = promisify(execFile);
 
 const DIST_CLI = resolve(new URL("..", import.meta.url).pathname, "dist", "cli.js");
 
@@ -103,5 +108,18 @@ describe("CLI argument parsing and compiled stdio --demo", () => {
       staged: true,
       approval_state: "pending_owner_approval",
     });
+  });
+
+  it("executes main() when invoked via a symlinked bin wrapper (npx behavior)", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "workspace-mcp-bin-"));
+    try {
+      const linkPath = join(dir, "agenticos-workspace-mcp");
+      symlinkSync(DIST_CLI, linkPath);
+      const { stdout } = await execFileAsync("node", [linkPath, "--help"]);
+      expect(stdout).toContain("agenticos-workspace-mcp");
+      expect(stdout).toContain("--demo");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
