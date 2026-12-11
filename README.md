@@ -15,7 +15,7 @@ Connect **Claude Desktop, Claude Code, Cursor, OpenAI Codex CLI**, or any MCP cl
 Inspect every tool, schema, SEP-2640 skill (`skill://agenticos-workspace/SKILL.md`), bilingual Hong Kong demo records, and simulated `@guard` staged approvals over real stdio JSON-RPC in 5 seconds:
 
 ```bash
-npx -y github:agenticos-stack/workspace-mcp --demo
+npx -y @agenticos-stack/workspace-mcp --demo
 ```
 
 Or add to Claude Desktop / Cursor / Codex (`mcp.json`):
@@ -25,7 +25,7 @@ Or add to Claude Desktop / Cursor / Codex (`mcp.json`):
   "mcpServers": {
     "agenticos-demo": {
       "command": "npx",
-      "args": ["-y", "github:agenticos-stack/workspace-mcp", "--demo"]
+      "args": ["-y", "@agenticos-stack/workspace-mcp", "--demo"]
     }
   }
 }
@@ -53,10 +53,10 @@ For stdio-only clients:
 
 ```bash
 # Authenticate once in your browser (stores token cleanly at ~/.config/agenticos-workspace-mcp/credentials.json, chmod 600)
-npx -y github:agenticos-stack/workspace-mcp login
+npx -y @agenticos-stack/workspace-mcp login
 
 # Point your stdio MCP client here:
-npx -y github:agenticos-stack/workspace-mcp
+npx -y @agenticos-stack/workspace-mcp
 ```
 
 ---
