@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "hk.agenticos/workspace",
   "title": "AgenticOS Workspace",
-  "description": "Shared task board, SOP search, workspace apps, and @guard human approvals over OAuth 2.1 Streamable HTTP or local stdio (--demo sandbox included).",
+  "description": "Shared task board, SOP wiki, workspace apps, and @guard approvals (OAuth 2.1 HTTP + --demo stdio).",
   "version": "1.1.0",
   "websiteUrl": "https://docs.agenticos.hk/mcp/",
   "repository": {
@@ -26,7 +26,7 @@
     {
       "registryType": "npm",
       "identifier": "@agenticos-stack/workspace-mcp",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": {
         "type": "stdio"
       },

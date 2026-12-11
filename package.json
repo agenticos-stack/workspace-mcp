@@ -1,6 +1,7 @@
 {
   "name": "@agenticos-stack/workspace-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "mcpName": "hk.agenticos/workspace",
   "description": "Official Model Context Protocol (MCP) server, OAuth 2.1 PKCE bridge, and zero-signup --demo sandbox for AgenticOS Workspace",
   "type": "module",
   "license": "MIT",

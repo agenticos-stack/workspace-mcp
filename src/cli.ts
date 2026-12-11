@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { realpathSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   loadStoredCredentials,
@@ -10,6 +10,21 @@ import {
 import { startWorkspaceMcpDemoStdio, startWorkspaceMcpRemoteStdio } from "./stdio.js";
 
 export const DEFAULT_REMOTE_MCP_URL = "https://api-v2.agenticos.hk/mcp/workspace";
+
+function readPackageVersion(): string {
+  try {
+    const raw = readFileSync(new URL("../package.json", import.meta.url), "utf8");
+    const parsed = JSON.parse(raw) as { version?: unknown };
+    if (typeof parsed.version === "string" && parsed.version.trim()) {
+      return parsed.version.trim();
+    }
+  } catch {
+    // Fall back when bundled without package.json.
+  }
+  return "1.0.1";
+}
+
+export const PACKAGE_VERSION = readPackageVersion();
 
 export type CliCommand = "serve" | "login" | "logout" | "whoami";
 
@@ -82,7 +97,7 @@ async function main(): Promise<void> {
     return;
   }
   if (opts.version) {
-    process.stdout.write("1.0.0\n");
+    process.stdout.write(`${PACKAGE_VERSION}\n`);
     return;
   }
   if (opts.command === "login") {
@@ -118,7 +133,7 @@ async function main(): Promise<void> {
     return;
   }
   if (opts.demo) {
-    startWorkspaceMcpDemoStdio({ version: "1.0.0" });
+    startWorkspaceMcpDemoStdio({ version: PACKAGE_VERSION });
     return;
   }
   startWorkspaceMcpRemoteStdio({
