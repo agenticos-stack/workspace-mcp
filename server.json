@@ -21,23 +21,5 @@
       "type": "streamable-http",
       "url": "https://api-v2.agenticos.hk/mcp/workspace"
     }
-  ],
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "@agenticos-stack/workspace-mcp",
-      "version": "1.0.0",
-      "transport": {
-        "type": "stdio"
-      },
-      "packageArguments": [
-        {
-          "type": "named",
-          "name": "--demo",
-          "description": "Run local zero-signup Hong Kong workspace demo sandbox over stdio.",
-          "isRequired": false
-        }
-      ]
-    }
   ]
 }
