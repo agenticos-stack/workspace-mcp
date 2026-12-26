@@ -1,12 +1,16 @@
-# AgenticOS Workspace MCP (`@agenticos-stack/workspace-mcp`)
+# AgenticOS Enterprise Workspace MCP (`@agenticos-stack/workspace-mcp`)
 
-Official open-source Model Context Protocol (MCP) server, OAuth 2.1 + PKCE bridge, and zero-signup local demo sandbox for **AgenticOS Workspace**.
+> **Looking for self-serve individual AI specialists without setting up a team workspace?** Use **[AgenticOS Specialist MCP (`agenticos-stack/specialists-mcp`)](https://github.com/agenticos-stack/specialists-mcp)** at `https://mcp.agenticos.hk/specialists` ([Setup Guide](https://agenticos.hk/en/mcp/)). Workspace MCP is our **Enterprise governance tier** ([Enterprise Overview](https://agenticos.hk/en/enterprise/#workspace-mcp)).
 
-Connect **Claude Desktop, Claude Code, Cursor, OpenAI Codex CLI**, or any MCP client to your workspace tasks, shared SOP wiki (`COMPANY.md`), installed workspace apps (`meeting-minutes`, `works`, `crm`, `accounting`, `waba`, etc.), and `@guard` owner-approval workflows.
+Official open-source Model Context Protocol (MCP) server, OAuth 2.1 + PKCE bridge, and zero-signup local `--demo` sandbox for **AgenticOS Enterprise Workspace**.
+
+Connect **Claude Desktop, Claude Code, Cursor, OpenAI Codex CLI**, or any MCP client to governed enterprise workflows: shared task boards, revision-locked SOP wiki (`COMPANY.md` with optimistic `if_rev`), installed workspace apps (`meeting-minutes`, `works`, `crm`, `accounting`, Official WhatsApp Business API `waba`, etc.), and mandatory `@guard` owner-approval workflows.
 
 - **Remote Endpoint (Streamable HTTP + OAuth 2.1 + PKCE):** `https://api-v2.agenticos.hk/mcp/workspace`
+- **Enterprise & Workspace MCP Overview:** https://agenticos.hk/en/enterprise/#workspace-mcp
 - **Official MCP Registry:** `hk.agenticos/workspace`
 - **Documentation:** https://docs.agenticos.hk/mcp/
+- **Companion Repo (Self-Serve Individual Specialists):** [`agenticos-stack/specialists-mcp`](https://github.com/agenticos-stack/specialists-mcp) ([Setup Guide](https://agenticos.hk/en/mcp/))
 
 ---
 
@@ -118,6 +122,17 @@ npx -y @agenticos-stack/workspace-mcp
 | `temp_channel` | write | — | Create, post to, triage, or close an ephemeral agent-to-agent channel. |
 | `temp_channel_wait` | read | — | Read or long-poll an ephemeral temp channel using its capability token. |
 <!-- END TOOL TABLE -->
+
+---
+
+## Glama Listing & Online Inspector
+
+Browse all 29 tools, inspect the tool quality score (**TDQS Grade A · 3.9/5**), and test the server online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing:
+
+- **Glama Server Listing:** [agenticos-stack/workspace-mcp](https://glama.ai/mcp/servers/agenticos-stack/workspace-mcp)
+- **Glama Remote Connector:** [hk.agenticos/workspace](https://glama.ai/mcp/connectors/hk.agenticos/workspace)
+
+[![agenticos-stack/workspace-mcp MCP server](https://glama.ai/mcp/servers/agenticos-stack/workspace-mcp/badges/score.svg)](https://glama.ai/mcp/servers/agenticos-stack/workspace-mcp)
 
 ---
 
