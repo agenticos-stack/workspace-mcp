@@ -21,7 +21,7 @@ function readPackageVersion(): string {
   } catch {
     // Fall back when bundled without package.json.
   }
-  return "1.0.1";
+  return "1.0.2";
 }
 
 export const PACKAGE_VERSION = readPackageVersion();
